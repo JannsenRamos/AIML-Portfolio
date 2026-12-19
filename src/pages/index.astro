@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Timeline from '../components/Timeline.astro';
+import SkillsAndCerts from '../components/SkillsAndCerts.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import { site, experience } from '../data/site';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Each principle points at the project that proves it. Every fact is from that project's case study.
+const principles = [
+  { title: 'I measure on data the model never saw.', body: 'Every number on the covers is held-out: 61.5k applicants for ClearScore, 92,575 card transactions for SAVE.', href: '/projects/clearscore', link: 'ClearScore' },
+  { title: 'I say what is uncertain.', body: 'SAVE beats the best fixed rule, but its 95% interval includes zero. The case study says so: cheaper in 89% of resamples.', href: '/projects/save-engine', link: 'SAVE Engine' },
+  { title: 'I test the rules that matter.', body: 'ClearScore never sees gender or marital status. Three tests fail if either one creeps back into the model.', href: '/projects/clearscore', link: 'ClearScore' },
+  { title: 'I ship something people can use.', body: 'ArcSync is live. LARF answers a Taglish question in Tagalog and cites the statute it used.', href: '/projects/arcsync', link: 'ArcSync' },
+];
+---
+<Base>
+  <section class="container-page pt-14 pb-12 md:pt-20 md:pb-14">
+    <h1 class="max-w-[15ch] text-[2.75rem] font-semibold leading-[1] md:text-[4.75rem]">I take AI into the field and bring back evidence.</h1>
+    <div class="mt-7 flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+      <p class="max-w-[58ch] text-lg leading-relaxed text-muted">
+        I'm {site.name}, an AI Engineer and Forward Deployed Engineer in the {site.location}, working remotely.
+        Here are four systems I built for real problems. Each has a 21-second demo and numbers you can check.
+      </p>
+      <div class="flex shrink-0 flex-wrap gap-3">
+        <a href="#contact" class="btn-primary">Get in touch <Icon name="arrow-right" /></a>
+        <a href={site.links.github} target="_blank" rel="noopener" class="btn-ghost">GitHub <Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container-page scroll-mt-20" aria-label="Projects">
+    <div class="deal grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {projects.map((p) => <Cover project={p} />)}
+    </div>
+    <p class="mt-5 max-w-[70ch] text-sm text-muted">
+      Every number on these covers comes from a held-out test set or a real run. Where a demo is sped up, fictional or uncertain, it says so.
+    </p>
+  </section>
+
+  <section class="container-page pt-28" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">How I work</h2>
+    <ol class="mt-10 grid border-t border-ink md:grid-cols-2">
+      {principles.map((x) => (
+        <li class="flex flex-col gap-3 border-b border-line py-8 md:odd:pr-12 md:even:border-l md:even:pl-12">
+          <h3 class="text-xl font-semibold leading-snug">{x.title}</h3>
+          <p class="max-w-[52ch] text-[15px] leading-relaxed text-muted">{x.body}</p>
+          <a href={x.href} class="link-row mt-auto !min-h-8 self-start hover:underline">See it in {x.link} <Icon name="arrow-right" /></a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {experience.length > 0 && (
+    <section class="container-page pt-28" aria-labelledby="exp-title">
+      <div class="mb-10 flex items-end justify-between">
+        <h2 id="exp-title" class="section-title">Experience</h2>
+        <a href="/experience" class="link-row hover:underline">Full experience <Icon name="arrow-right" /></a>
+      </div>
+      <Timeline limit={2} />
+    </section>
+  )}
+
+  <section class="container-page pt-28" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title mb-10">What I work with</h2>
+    <SkillsAndCerts />
+  </section>
+
+  <Contact />
+</Base>

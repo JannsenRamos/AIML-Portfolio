@@ -1,0 +1,53 @@
+---
+// A project as a numbered box-set cover: its own colours, its emblem, its real headline result.
+import type { CollectionEntry } from 'astro:content';
+import Emblem from './Emblem.astro';
+import Icon from './Icon.astro';
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const p = project.data;
+const c = p.cover!;
+const href = `/projects/${project.id}`;
+const notes = [p.liveUrl ? 'Live' : null, p.badges.includes('Team project') ? 'Team' : null].filter(Boolean);
+---
+<article
+  class="cover group relative flex min-h-[34rem] flex-col overflow-hidden rounded-[22px] p-6 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5"
+  style={`--bg:${c.bg};--fg:${c.fg};--accent:${c.accent};--muted:${c.muted};background:var(--bg);color:var(--fg)`}
+>
+  <div class="flex items-baseline justify-between font-mono text-[12.5px]" style="color:var(--muted)">
+    <span>No. {c.number}</span>
+    {notes.length > 0 && <span>{notes.join(' · ')}</span>}
+  </div>
+
+  <div class="mx-auto my-5 w-[88%] max-w-[250px] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]">
+    <Emblem kind={c.emblem} fg={c.fg} accent={c.accent} muted={c.muted} />
+  </div>
+
+  <div class="mt-auto">
+    <h3 class="text-[1.65rem] font-semibold leading-none">
+      <a href={href} class="no-underline after:absolute after:inset-0 after:content-['']">{c.name}</a>
+    </h3>
+    <p class="mt-3 min-h-[2.4em] text-[1.2rem] font-semibold leading-[1.2] tracking-[-0.015em]" style="color:var(--accent)">{c.line}</p>
+    <p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">{c.sub}</p>
+    <div class="relative z-10 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {p.video && (
+        <button type="button" class="cover-btn" data-demo={p.video} data-demo-poster={p.poster} data-demo-title={c.name}>
+          <Icon name="play" class="h-3.5 w-3.5" /> Watch demo
+        </button>
+      )}
+      <a href={href} class="link-row !min-h-9 hover:underline" style="color:var(--fg)">Case study <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .cover-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 1rem;
+    border-radius: 999px; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    background: var(--fg); color: var(--bg);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .cover-btn:hover { transform: scale(1.04); }
+  .cover-btn:active { transform: scale(0.98); }
+  .cover :focus-visible { outline-color: var(--fg); }
+</style>

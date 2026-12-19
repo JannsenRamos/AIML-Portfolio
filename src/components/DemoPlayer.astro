@@ -1,0 +1,35 @@
+---
+// One shared player. Any element with data-demo="<video url>" opens it with that project's full demo.
+// A native modal <dialog>: Esc closes it, the page behind is inert, focus returns to the button.
+---
+<dialog class="player" id="demo-player" aria-labelledby="demo-title">
+  <div class="mb-3 flex items-center justify-between gap-4 text-paper">
+    <p id="demo-title" class="text-base font-medium"></p>
+    <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-paper/85 hover:text-paper focus-visible:outline-paper" data-close>
+      Close <span class="font-mono text-xs text-paper/55">Esc</span>
+    </button>
+  </div>
+  <div class="overflow-hidden rounded-2xl bg-black shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)]">
+    <video class="block aspect-video w-full" controls playsinline preload="none"></video>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('demo-player') as HTMLDialogElement;
+  const video = dialog.querySelector('video')!;
+  const title = dialog.querySelector('#demo-title')!;
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element).closest<HTMLElement>('[data-demo]');
+    if (!trigger) return;
+    e.preventDefault();
+    video.src = trigger.dataset.demo!;
+    if (trigger.dataset.demoPoster) video.poster = trigger.dataset.demoPoster;
+    title.textContent = `${trigger.dataset.demoTitle ?? 'Demo'} · demo, 21 s`;
+    dialog.showModal();
+    video.play().catch(() => {});
+  });
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  // A click on the dimmed backdrop (outside the player) closes it too
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+</script>

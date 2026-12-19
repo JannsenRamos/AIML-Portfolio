@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aiml-portfolio.vercel.app/sitemap-index.xml

@@ -1,0 +1,22 @@
+---
+import { site, isFilled, hasResume } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const email = isFilled(site.email) ? site.email : '';
+const linkedin = isFilled(site.links.linkedin) ? site.links.linkedin : '';
+---
+<section id="contact" class:list={['container-page scroll-mt-20', compact ? 'pt-20' : 'pt-28']} aria-labelledby="contact-title">
+  <div class="rounded-[22px] bg-ink px-8 py-14 text-paper md:px-14 md:py-16">
+    <h2 id="contact-title" class="max-w-[18ch] text-[2rem] font-semibold leading-[1.05] md:text-[3rem]">Hiring for an AI Engineer or FDE role?</h2>
+    <p class="mt-5 max-w-[56ch] text-lg leading-relaxed text-paper/70">
+      I'm open to remote AI Engineer and Forward Deployed Engineer roles. {email ? 'Email is the fastest way to reach me.' : 'Reach me on GitHub, or ask for my resume.'}
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {email && <a href={`mailto:${email}`} class="btn bg-paper text-ink hover:bg-paper/85"><Icon name="mail" /> {email}</a>}
+      <a href={site.links.github} target="_blank" rel="noopener" class:list={['btn', email ? 'border border-paper/30 text-paper hover:border-paper' : 'bg-paper text-ink hover:bg-paper/85']}>GitHub <Icon name="arrow-up-right" /></a>
+      {linkedin && <a href={linkedin} target="_blank" rel="noopener" class="btn border border-paper/30 text-paper hover:border-paper">LinkedIn <Icon name="arrow-up-right" /></a>}
+      {hasResume && <a href={site.resumeUrl} class="btn border border-paper/30 text-paper hover:border-paper"><Icon name="download" /> Resume</a>}
+    </div>
+  </div>
+</section>

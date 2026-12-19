@@ -1,0 +1,30 @@
+---
+// Click-to-play YouTube embed: no iframe or YouTube JS loads until the user clicks.
+interface Props { id: string; title: string; }
+const { id, title } = Astro.props;
+---
+<button
+  type="button"
+  class="yt-facade group relative block aspect-video w-full overflow-hidden rounded-xl border border-line bg-ink"
+  data-id={id}
+  aria-label={`Play demo video: ${title}`}
+>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" class="h-full w-full object-cover opacity-80 transition group-hover:opacity-100" />
+  <span class="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-lg">
+    <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7 fill-ink"><path d="M8 5v14l11-7z" /></svg>
+  </span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.yt-facade').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.id}?autoplay=1&rel=0`;
+      iframe.title = btn.getAttribute('aria-label') ?? 'Demo video';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'aspect-video w-full rounded-xl border border-line';
+      btn.replaceWith(iframe);
+    }, { once: true });
+  });
+</script>

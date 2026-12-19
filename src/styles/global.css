@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* The frame is calm and colourless: near-white ground, black ink, hairlines.
+   All colour belongs to the four project covers (see --cover-* on each cover). */
+@theme {
+  --color-paper: #fafaf9;
+  --color-ink: #121212;
+  --color-muted: #5f5f5c;
+  --color-line: #e4e4e0;
+  --color-card: #ffffff;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-feature-settings: 'ss01'; }
+  h1, h2, h3 { @apply tracking-[-0.025em]; text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  a { @apply underline-offset-[5px] decoration-1; }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  html { scrollbar-color: #b9b9b4 transparent; }
+}
+
+@utility container-page { @apply mx-auto w-full max-w-[1240px] px-6 md:px-10; }
+@utility section-title { @apply text-[1.75rem] md:text-[2.25rem] font-semibold leading-[1.1]; }
+@utility data { @apply font-mono tabular-nums tracking-normal; }
+@utility tag { @apply font-mono text-[12px] leading-5 rounded-full border border-line bg-card px-2.5 py-0.5 text-ink/75; }
+@utility btn { @apply inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium no-underline transition-[background-color,color,border-color,transform] duration-200; }
+@utility btn-primary { @apply btn bg-ink text-paper hover:bg-ink/85; }
+@utility btn-ghost { @apply btn border border-line bg-card text-ink hover:border-ink; }
+@utility link-row { @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-medium; }
+
+/* The single authored motion moment: the covers are dealt onto the table on load. */
+@keyframes deal { from { opacity: 0; transform: translateY(28px) rotate(var(--deal-tilt, 0deg)); } to { opacity: 1; transform: none; } }
+.deal > * { animation: deal 0.9s var(--ease-out-expo) both; }
+.deal > *:nth-child(1) { animation-delay: 0.05s; --deal-tilt: -1.5deg; }
+.deal > *:nth-child(2) { animation-delay: 0.13s; --deal-tilt: 1deg; }
+.deal > *:nth-child(3) { animation-delay: 0.21s; --deal-tilt: -1deg; }
+.deal > *:nth-child(4) { animation-delay: 0.29s; --deal-tilt: 1.5deg; }
+
+/* Demo player: a native modal dialog over a dimmed page. */
+dialog.player { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(1120px, calc(100vw - 32px)); width: 100%; overflow: visible; }
+dialog.player::backdrop { background: rgb(10 10 10 / 0.82); }
+dialog.player[open] { animation: player-in 0.45s var(--ease-out-expo) both; }
+dialog.player[open]::backdrop { animation: fade-in 0.3s ease-out both; }
+@keyframes player-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .deal > *, dialog.player[open], dialog.player[open]::backdrop { animation: none; }
+}

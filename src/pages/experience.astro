@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import SkillsAndCerts from '../components/SkillsAndCerts.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import { site, hasResume, experience } from '../data/site';
+---
+<Base title="Experience" description={`Experience, skills and certifications of ${site.name}.`}>
+  <section class="container-page pt-14">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h1 class="text-4xl font-semibold md:text-5xl">Experience</h1>
+      {hasResume && <a href={site.resumeUrl} class="btn-primary"><Icon name="download" /> Resume (PDF)</a>}
+    </div>
+    {experience.length > 0
+      ? <div class="mt-12"><Timeline level="h2" /></div>
+      : <p class="mt-6 max-w-xl text-muted">My full work history is on my resume. Below is the toolkit I bring to a project.</p>}
+  </section>
+  <section class="container-page py-16" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title mb-8">What I work with</h2>
+    <SkillsAndCerts />
+  </section>
+  <Contact compact />
+</Base>

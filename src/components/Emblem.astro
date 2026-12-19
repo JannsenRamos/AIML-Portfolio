@@ -1,0 +1,54 @@
+---
+// One authored emblem per project, drawn from what the project does. Every label is a real value from the project.
+interface Props { kind: 'diff' | 'calibration' | 'section' | 'ledger'; fg: string; accent: string; muted: string; class?: string; }
+const { kind, fg, accent, muted, class: cls = 'w-full h-auto' } = Astro.props;
+// ClearScore calibration bins (10 uniform bins, held-out set; computed from the repo's saved models, ECE 0.308 → 0.004):
+// [mean predicted, observed default rate]. Before: raw LightGBM. After: calibrated (no predictions fall above 0.45).
+const before = [[0.07, 0.009], [0.152, 0.017], [0.25, 0.03], [0.349, 0.045], [0.448, 0.068], [0.548, 0.107], [0.648, 0.158], [0.746, 0.232], [0.842, 0.378], [0.919, 0.592]];
+const after = [[0.039, 0.039], [0.142, 0.138], [0.243, 0.231], [0.342, 0.386], [0.424, 0.598]];
+const P = (x: number, y: number) => [28 + x * 184, 212 - y * 184];
+---
+<svg viewBox="0 0 240 240" class={cls} role="img" aria-hidden="true" font-family="Geist Mono Variable, ui-monospace, monospace">
+  {kind === 'diff' && (
+    <g>
+      <text x="24" y="44" font-size="13" fill={muted}>stack.diff</text>
+      <line x1="24" y1="54" x2="216" y2="54" stroke={muted} stroke-opacity="0.35" />
+      <rect x="24" y="68" width="192" height="30" rx="3" fill={accent} fill-opacity="0.16" />
+      <text x="34" y="88" font-size="15" fill={accent} font-weight="600">+ express</text>
+      <rect x="24" y="106" width="192" height="30" rx="3" fill="#f26d5b" fill-opacity="0.14" />
+      <text x="34" y="126" font-size="15" fill="#f26d5b" font-weight="600" text-decoration="line-through">− postgres</text>
+      <rect x="24" y="144" width="192" height="30" rx="3" fill={accent} fill-opacity="0.16" />
+      <text x="34" y="164" font-size="15" fill={accent} font-weight="600">+ mongodb</text>
+      <text x="24" y="206" font-size="13" fill={muted}>8/13 fit · 5 files</text>
+    </g>
+  )}
+  {kind === 'calibration' && (
+    <g>
+      <rect x="28" y="28" width="184" height="184" fill="none" stroke={fg} stroke-opacity="0.35" />
+      <line x1="28" y1="212" x2="212" y2="28" stroke={fg} stroke-width="1.5" stroke-dasharray="4 4" />
+      {before.map(([x, y]) => { const [cx, cy] = P(x, y); return <circle cx={cx} cy={cy} r="4.5" fill="none" stroke={muted} stroke-width="1.5" />; })}
+      {after.map(([x, y]) => { const [cx, cy] = P(x, y); return <circle cx={cx} cy={cy} r="5.5" fill={accent} />; })}
+      <text x="28" y="234" font-size="13" fill={fg}>predicted vs observed</text>
+    </g>
+  )}
+  {kind === 'section' && (
+    <g>
+      <text x="120" y="168" text-anchor="middle" font-family="Geist Variable, ui-sans-serif, sans-serif" font-size="168" font-weight="300" fill={accent}>§</text>
+      <text x="120" y="210" text-anchor="middle" font-size="14" fill={fg}>Employment Ordinance · s.8</text>
+      <text x="120" y="38" text-anchor="middle" font-size="13" fill={muted}>PH + HK labour law</text>
+    </g>
+  )}
+  {kind === 'ledger' && (
+    <g font-size="13" fill={fg}>
+      <text x="24" y="44" font-size="13" fill={muted}>held-out cost, EUR</text>
+      {[64, 104, 144].map((y) => <line x1="20" y1={y} x2="220" y2={y} stroke={fg} stroke-opacity="0.22" />)}
+      <line x1="150" y1="56" x2="150" y2="186" stroke={accent} stroke-opacity="0.55" />
+      <text x="24" y="92">Cost policy</text><text x="214" y="92" text-anchor="end" font-weight="600" fill={accent}>3,711</text>
+      <text x="24" y="132">Best fixed rule</text><text x="214" y="132" text-anchor="end">4,615</text>
+      <text x="24" y="172" fill={muted}>Approve all</text><text x="214" y="172" text-anchor="end" fill={muted}>16,413</text>
+      <line x1="156" y1="100" x2="216" y2="100" stroke={accent} stroke-width="1.5" />
+      <line x1="156" y1="104" x2="216" y2="104" stroke={accent} stroke-width="1.5" />
+      <text x="24" y="214" font-size="13" fill={muted}>cheaper in 89% of resamples</text>
+    </g>
+  )}
+</svg>

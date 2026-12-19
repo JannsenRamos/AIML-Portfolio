@@ -1,0 +1,15 @@
+---
+// Small authored stroke icons (1.75px stroke, 16px box) so we never use text glyphs as icons.
+interface Props { name: 'arrow-right' | 'arrow-up-right' | 'play' | 'download' | 'mail'; class?: string; }
+const { name, class: cls = 'h-4 w-4' } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  'arrow-right': 'M3.5 8h9M9 4.5 12.5 8 9 11.5',
+  'arrow-up-right': 'M5 11 11 5M6 5h5v5',
+  play: 'M5.5 3.5v9l7-4.5z',
+  download: 'M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10',
+  mail: 'M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5',
+};
+---
+<svg viewBox="0 0 16 16" class={cls} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]} />
+</svg>
