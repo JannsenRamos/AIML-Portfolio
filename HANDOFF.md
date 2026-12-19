@@ -13,7 +13,7 @@ Recruiter-facing portfolio for an **AI Engineer / Forward Deployed Engineer** ro
   - no small labels above headings
   - SVG icons (`src/components/Icon.astro`)
   - one motion moment (the hero)
-- Not committed, not deployed. Branch `master`, no commits; the PR target is `main`.
+- Committed and deployed from `main` (see Open work 6).
 
 ## Demo videos (made with /brag → brag-slim)
 All four share series frame v3 (2026-12-19): each video wears its project's cover world from the site (cover colours, number, emblem SVG lifted from the built page, Geist type), 21.0 s, 120 BPM, hook → reveal (emblem + name) → real product captures → outro with real numbers. The shared code is `composition/assets/series.js` and `series.css` in each run; `CFG.theme` holds the cover values. Earlier runs (142412, 213710) keep the previous look.
@@ -44,8 +44,8 @@ All four share series frame v3 (2026-12-19): each video wears its project's cove
 4. **Site:**
    - Play the full videos with sound on case-study pages (the page has no slot for a self-hosted full video yet).
    - Re-run `.claude/skills/impeccable/scripts/impeccable detect --json <url>` and `/impeccable doctor`.
-5. **Your content:** `public/resume.pdf`, experience, certifications, email, LinkedIn, `public/og.png` (1200×630).
-6. **Deploy:** commit on `main`, push, import into Vercel (Astro preset). Then set the real domain in `astro.config.mjs` (`site`) and `public/robots.txt`.
+5. **Your content:** `public/resume.pdf`, experience, certifications, `public/og.png` (1200×630). Email and LinkedIn are in `src/data/site.ts`.
+6. **Deployed:** public repo github.com/JannsenRamos/AIML-Portfolio (branch `main`), Vercel free Hobby plan, auto-deploys on every push to `main`. Address: https://jannsenramos.vercel.app (also aiml-portfolio-beige.vercel.app). `site` in `astro.config.mjs` and `public/robots.txt` must match the address. The project is not visible to the Vercel connector, so domain changes happen in the Vercel dashboard.
 
 ## Decisions already made
 - ArcSync stays **without watsonx**. The live spec text is template-based, and the case study says so. Videos show only the repo-grounded output (stack, decision stamp, size, files).

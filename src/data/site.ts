@@ -16,11 +16,11 @@ export const site = {
   description:
     'Albert Jannsen Ramos, AI Engineer and Forward Deployed Engineer. Case studies in credit risk, fraud, legal RAG and code-grounded agents.',
   location: 'Philippines',
-  email: 'TODO: preferred contact email',
+  email: 'ramosalbertjannsen88@gmail.com',
   resumeUrl: '/resume.pdf',
   links: {
     github: 'https://github.com/JannsenRamos',
-    linkedin: 'TODO: LinkedIn profile URL',
+    linkedin: 'https://www.linkedin.com/in/jannsenramos',
   },
 };
 
