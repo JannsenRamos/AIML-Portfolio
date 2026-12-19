@@ -16,14 +16,14 @@ Recruiter-facing portfolio for an **AI Engineer / Forward Deployed Engineer** ro
 - Not committed, not deployed. Branch `master`, no commits; the PR target is `main`.
 
 ## Demo videos (made with /brag → brag-slim)
-All four (ArcSync, ClearScore, LARF, SAVE) share one series frame (2026-12-19): portfolio fonts and colors, 21.0 s, 120 BPM, hook → reveal → real product captures → outro with real numbers. The shared code is `composition/assets/series.js` and `series.css` in each run.
+All four share series frame v3 (2026-12-19): each video wears its project's cover world from the site (cover colours, number, emblem SVG lifted from the built page, Geist type), 21.0 s, 120 BPM, hook → reveal (emblem + name) → real product captures → outro with real numbers. The shared code is `composition/assets/series.js` and `series.css` in each run; `CFG.theme` holds the cover values. Earlier runs (142412, 213710) keep the previous look.
 
 | Project | Status | Source output |
 |---|---|---|
-| ArcSync | ✅ series re-cut of the v2 captures (app unchanged) | `C:\Users\Lenovo\Desktop\ArcSync\brag-output-2026-12-19-142412\` |
-| ClearScore | ✅ re-rendered after the retrain (11.10% · Medium · REVIEW; no protected attributes) | `..\ClearScore\brag-output-2026-12-19-142412\` |
-| LARF | ✅ made from one real live run (about 90 s, shown sped up and labelled) | `..\LARF-Legal-Adaptive-Routing-Framework\brag-output-2026-12-19-142412\` |
-| SAVE Engine | ✅ made from the rebuilt app (Decide + Replay pages, real held-out ULB data); the old `brag-output\` is the retired Streamlit cut | `..\Adaptive-Risk-Engine-for-Money-Transactions\brag-output-2026-12-19-213710\` |
+| ArcSync | ✅ series re-cut of the v2 captures (app unchanged) | `C:\Users\Lenovo\Desktop\ArcSync\brag-output-2026-12-19-223715\` |
+| ClearScore | ✅ re-rendered after the retrain (11.10% · Medium · REVIEW; no protected attributes) | `..\ClearScore\brag-output-2026-12-19-223715\` |
+| LARF | ✅ made from one real live run (about 90 s, shown sped up and labelled) | `..\LARF-Legal-Adaptive-Routing-Framework\brag-output-2026-12-19-223715\` |
+| SAVE Engine | ✅ made from the rebuilt app (Decide + Replay pages, real held-out ULB data); the old `brag-output\` is the retired Streamlit cut | `..\Adaptive-Risk-Engine-for-Money-Transactions\brag-output-2026-12-19-223715\` |
 
 - Web versions live in `public/videos/<slug>-loop.mp4|webm`, `public/videos/<slug>.mp4` (with sound) and `public/images/<slug>.jpg`. Cards use `loopClip` (the `-loop.mp4`); project pages show the full `<slug>.mp4` with controls through `video`.
 - Use the H.264 `.mp4` files on the site, not the `.webm`: Edge reports VP9 support but fails to decode these VP9 files (MEDIA_ERR_DECODE), so nothing played in Edge (found 2026-12-19).
