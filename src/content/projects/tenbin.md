@@ -1,5 +1,5 @@
 ---
-title: ClearScore
+title: Tenbin
 tagline: Calibrated credit-risk scoring with plain-English explanations for every decision.
 headline: Calibration error 0.308 → 0.004
 audience: Credit officers and risk teams who must approve or decline applicants and justify each decision to them.
@@ -15,14 +15,14 @@ metrics:
   - { label: ROC-AUC (held-out), value: "0.777" }
   - { label: Calibration error (ECE), value: "0.308 → 0.004" }
   - { label: Brier score, value: "0.181 → 0.067" }
-repo: https://github.com/JannsenRamos/ClearScore
-loopClip: /videos/clearscore-loop.mp4
-video: /videos/clearscore.mp4
-poster: /images/clearscore.jpg
+repo: https://github.com/JannsenRamos/Tenbin
+loopClip: /videos/tenbin-loop.mp4
+video: /videos/tenbin.mp4
+poster: /images/tenbin.jpg
 order: 2
 cover:
   number: "02"
-  name: "ClearScore"
+  name: "Tenbin"
   line: "0.308 → 0.004"
   sub: "Calibration error after the fix. ROC-AUC 0.777 on 61.5k held-out applicants."
   emblem: "calibration"
@@ -46,6 +46,6 @@ Credit decisions have to be both **accurate** and **explainable**. A raw gradien
 A FastAPI service (`/score`, `/health`) with structured logging, environment-configurable thresholds and artifact-fingerprint versioning, plus a Streamlit demo with a risk gauge and SHAP chart. A pytest suite includes a **held-out model-quality regression gate**, so a worse model fails CI.
 
 ## Results
-On a held-out set of 61.5k applicants with an 8.1% default rate, the model reaches ROC-AUC 0.777. Calibration is the real win: when ClearScore says an applicant has a 20% chance of default, roughly 20% of such applicants do. A lender can price risk and set approval limits from that number directly.
+On a held-out set of 61.5k applicants with an 8.1% default rate, the model reaches ROC-AUC 0.777. Calibration is the real win: when Tenbin says an applicant has a 20% chance of default, roughly 20% of such applicants do. A lender can price risk and set approval limits from that number directly.
 
 The decision threshold (0.160) is a deliberate trade-off. It catches about 47% of defaults at 25% precision. That suits a first-line screen that sends borderline applicants to human review rather than declining them automatically.

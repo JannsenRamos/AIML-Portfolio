@@ -21,7 +21,7 @@ All four share series frame v3 (2026-12-19): each video wears its project's cove
 | Project | Status | Source output |
 |---|---|---|
 | ArcSync | ✅ series re-cut of the v2 captures (app unchanged) | `C:\Users\Lenovo\Desktop\ArcSync\brag-output-2026-12-19-223715\` |
-| ClearScore | ✅ re-rendered after the retrain (11.10% · Medium · REVIEW; no protected attributes) | `..\ClearScore\brag-output-2026-12-19-223715\` |
+| Tenbin | ✅ renamed from ClearScore on 2026-12-22 (ClearScore Ltd asked; repo folder is still `..\ClearScore\`), re-captured and re-rendered (11.10% · Medium · REVIEW; no protected attributes) | `..\ClearScore\brag-output-2026-12-22-tenbin\` |
 | LARF | ✅ made from one real live run (about 90 s, shown sped up and labelled) | `..\LARF-Legal-Adaptive-Routing-Framework\brag-output-2026-12-19-223715\` |
 | SAVE Engine | ✅ made from the rebuilt app (Decide + Replay pages, real held-out ULB data); the old `brag-output\` is the retired Streamlit cut | `..\Adaptive-Risk-Engine-for-Money-Transactions\brag-output-2026-12-19-223715\` |
 
@@ -33,14 +33,14 @@ All four share series frame v3 (2026-12-19): each video wears its project's cove
   - `audio.py audio.json audio.wav` synthesizes the soundtrack (numpy/scipy).
   - `finish.sh <run-dir> <poster-t> <slug>` picks the poster, bakes it into frame 0, and writes the web versions into `public/`.
 - Running the apps for capture:
-  - ClearScore: `.venv\Scripts\python -m streamlit run streamlit_demo.py`
+  - Tenbin: `.venv\Scripts\python -m streamlit run streamlit_demo.py`
   - LARF: `.venv\Scripts\python -m flask --app WEB run --host 127.0.0.1 --port 5220`. WEB.py's own `__main__` binds 0.0.0.0 with debug on, so don't use it. One query costs a few cents of OpenRouter credit.
   - SAVE: `powershell -ExecutionPolicy Bypass -File .\run.ps1 -Port 8010` (it picks `C:\Python314\python.exe`, which has the packages). The Replay page's range input can be set from Playwright to capture any point in the test period.
 
 ## Open work (in order)
 1. **SAVE Engine:** video and `save-engine.md` redone on 2026-12-19 from the rebuilt app. The saving over the best fixed rule (€3,711 vs €4,615) has a 95% interval that includes zero, so copy says "cheaper in 89% of bootstrap resamples", never a bare percentage. Its README still describes the old Streamlit simulator below the new run section; cleaning that up is the user's call.
-2. **Commit the work in the sibling repos** (all uncommitted): ClearScore's retrain, LARF's eval scripts, and the brag folders if you want them tracked.
-3. **Small ClearScore bugs seen while capturing:** the explanation text prints OCCUPATION_TYPE as "0.1174 (decreases default risk)" without the minus sign, and on the SHAP chart the "-0.1174" label runs into the axis label.
+2. **Commit the work in the sibling repos**: Tenbin is committed (2026-12-22); still open: LARF's eval scripts, and the brag folders if you want them tracked.
+3. (Tenbin minus-sign and SHAP-label bugs: fixed, confirmed in the 2026-12-22 capture.)
 4. **Site:**
    - Play the full videos with sound on case-study pages (the page has no slot for a self-hosted full video yet).
    - Re-run `.claude/skills/impeccable/scripts/impeccable detect --json <url>` and `/impeccable doctor`.

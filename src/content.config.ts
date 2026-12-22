@@ -24,7 +24,7 @@ const projects = defineCollection({
     youtubeId: z.string().optional(),
     /** External demo link used when no YouTube ID exists yet. */
     demoUrl: z.url().optional(),
-    /** Short muted loop clip in /public/videos, e.g. "/videos/clearscore-loop.mp4" (H.264: Edge fails to decode our VP9 .webm files). */
+    /** Short muted loop clip in /public/videos, e.g. "/videos/tenbin-loop.mp4" (H.264: Edge fails to decode our VP9 .webm files). */
     loopClip: z.string().optional(),
     /** Full demo video with sound in /public/videos, shown with player controls on the project page. */
     video: z.string().optional(),

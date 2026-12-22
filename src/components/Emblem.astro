@@ -2,7 +2,7 @@
 // One authored emblem per project, drawn from what the project does. Every label is a real value from the project.
 interface Props { kind: 'diff' | 'calibration' | 'section' | 'ledger'; fg: string; accent: string; muted: string; class?: string; }
 const { kind, fg, accent, muted, class: cls = 'w-full h-auto' } = Astro.props;
-// ClearScore calibration bins (10 uniform bins, held-out set; computed from the repo's saved models, ECE 0.308 → 0.004):
+// Tenbin calibration bins (10 uniform bins, held-out set; computed from the repo's saved models, ECE 0.308 → 0.004):
 // [mean predicted, observed default rate]. Before: raw LightGBM. After: calibrated (no predictions fall above 0.45).
 const before = [[0.07, 0.009], [0.152, 0.017], [0.25, 0.03], [0.349, 0.045], [0.448, 0.068], [0.548, 0.107], [0.648, 0.158], [0.746, 0.232], [0.842, 0.378], [0.919, 0.592]];
 const after = [[0.039, 0.039], [0.142, 0.138], [0.243, 0.231], [0.342, 0.386], [0.424, 0.598]];

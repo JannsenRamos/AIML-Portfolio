@@ -15,7 +15,7 @@ Constraints: real numbers only; no autoplay video; Watch demo opens an overlay p
 
 THESIS: A calm, precise portfolio frame that hands all of its colour to four numbered project covers, like a box set: each project is its own world, the frame never competes. Refuses both the generic white card grid (four equal grey cards) and the loud dev-portfolio costume (dark, neon, mono everywhere).
 
-OWN-WORLD: Near-white ground (#fafaf9 family), black ink, hairline rules, no frame accent colour. Geist for all text, Geist Mono only for numbers, code and measurements. Covers are full-bleed colour fields: 01 ArcSync near-black + diff green, 02 ClearScore saffron + navy, 03 LARF Philippine blue + sun gold, 04 SAVE ledger paper + red ink. Each cover carries one authored SVG emblem (diff lines, calibration curve, a large section sign, ledger rows) and its cover number.
+OWN-WORLD: Near-white ground (#fafaf9 family), black ink, hairline rules, no frame accent colour. Geist for all text, Geist Mono only for numbers, code and measurements. Covers are full-bleed colour fields: 01 ArcSync near-black + diff green, 02 Tenbin saffron + navy, 03 LARF Philippine blue + sun gold, 04 SAVE ledger paper + red ink. Each cover carries one authored SVG emblem (diff lines, calibration curve, a large section sign, ledger rows) and its cover number.
 
 STORY: A recruiter sees who Albert is and what he does in one line, sees four covers with real headline results, plays one demo in place, opens a case study that opens in that project's colours, and leaves with GitHub or contact.
 

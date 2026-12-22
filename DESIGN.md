@@ -25,7 +25,7 @@ No frame accent colour. Focus rings use `currentColor` so they read on every cov
 | No. | Project | bg | fg | accent | muted | Emblem |
 |---|---|---|---|---|---|---|
 | 01 | ArcSync | `#0e1512` | `#ecf3ee` | `#4cc76a` | `#a9bcae` | `diff`: + express, − postgres, + mongodb |
-| 02 | ClearScore | `#f2b705` | `#14213d` | `#14213d` | `#3f4558` | `calibration`: real held-out bins, raw vs calibrated |
+| 02 | Tenbin | `#f2b705` | `#14213d` | `#14213d` | `#3f4558` | `calibration`: real held-out bins, raw vs calibrated |
 | 03 | LARF | `#0a3a9e` | `#f6f4ea` | `#fcd116` | `#c3cdea` | `section`: a large §, "Employment Ordinance · s.8" |
 | 04 | SAVE Engine | `#e8efe4` | `#1d2a1f` | `#a31d1d` | `#4d5a4f` | `ledger`: 3,711 / 4,615 / 16,413 |
 
